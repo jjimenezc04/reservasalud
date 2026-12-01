@@ -5,3 +5,8 @@
 | E1 | Versiones del equipo | [E1_20261130T185816Z.txt](E1_20261130T185816Z.txt) | `5c5d968` |  |
 | E2 | Push directo a main rechazado por el ruleset | [E2_20261130T185833Z.txt](E2_20261130T185833Z.txt) | `7a73271` |  |
 | E2b | Ruleset activo en el repositorio | [E2b_20261130T185849Z.txt](E2b_20261130T185849Z.txt) | `5c5d968` |  |
+| E3 | Reserva creada, historial y SMS en Mailpit | [E3_20261130T191717Z.txt](E3_20261130T191717Z.txt) | `e41cd6c` |  |
+| E4 | Línea base de SonarQube Cloud en main | [E4_20261130T193241Z.txt](E4_20261130T193241Z.txt) | `e41cd6c` |  |
+| E4 | Línea base de SonarQube Cloud en main | [E4_20261130T193404Z.txt](E4_20261130T193404Z.txt) | `e41cd6c` |  |
+| E5 | Hotspots y bus factor del historial; V(G) con Ruff | [E5_20261130T194431Z.txt](E5_20261130T194431Z.txt) | `e41cd6c` |  |
+| E5 | Hotspots y bus factor del historial; V(G) con Ruff | [E5_20261130T194555Z.txt](E5_20261130T194555Z.txt) | `e41cd6c` |  |
