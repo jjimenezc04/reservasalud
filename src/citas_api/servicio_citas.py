@@ -173,7 +173,7 @@ class ServicioCitas:
         s.send_message(msg)
         s.quit()
 
-        
+       
     def historial(self, telefono):
         tel = telefono.replace(" ", "")
         with self.engine.connect() as conn:
@@ -201,6 +201,5 @@ class ServicioCitas:
                     }
                 )
         return resultado
-
 
 
