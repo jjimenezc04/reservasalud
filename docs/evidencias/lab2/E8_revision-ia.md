@@ -1,0 +1,24 @@
+GITHUB COPILOT 2026/12/01
+
+Revisión del código
+Revisión basada en el fragmento compartido; las líneas se cuentan desde la primera línea del snippet. PR #10.
+
+Líneas 96–104 — Solapamiento de citas | Gravedad: alta. La disponibilidad solo comprueba si existe una cita activa con el mismo inicio. Así, un profesional asignado a una cita de 45 minutos podría recibir otra que empiece 15 o 30 minutos después. Cambio propuesto: comprobar solapamiento de intervalos (cita.inicio < fin_nuevo AND cita.fin > inicio_nuevo), además de considerar únicamente citas activas. Añadir pruebas para intervalos parcialmente solapados y citas consecutivas que sí sean válidas.
+
+Líneas 72–75 — Fechas con zona horaria | Gravedad: alta. datetime.fromisoformat() acepta valores con zona horaria, pero datetime.now() y la columna TIMESTAMP son ingenuos. Compararlos puede lanzar TypeError y producir un error 500. Cambio propuesto: definir una política horaria explícita —preferiblemente TIMESTAMP WITH TIME ZONE y valores UTC— y normalizar o rechazar fechas sin zona antes de compararlas. Probar ambos formatos.
+
+Líneas 94–114 — Reserva concurrente | Gravedad: alta. La selección del profesional y la inserción no impiden que dos solicitudes concurrentes elijan al mismo profesional antes de que ninguna inserte la cita. La transacción por sí sola no evita esta carrera. Cambio propuesto: proteger la asignación con un bloqueo apropiado o una restricción de exclusión de PostgreSQL sobre los intervalos activos; manejar el conflicto como respuesta 409. Añadir una prueba concurrente.
+
+Líneas 126–128 y 170–172 — Notificación tras confirmar la operación | Gravedad: media. La reserva o cancelación se confirma en la base de datos antes de enviar el SMS por correo. Si SMTP falla, el cliente recibe un error aunque el cambio ya se haya guardado, y podría repetirlo. Además, quit() no se ejecuta si send_message() lanza una excepción. Cambio propuesto: registrar notificaciones en una tabla outbox dentro de la misma transacción y procesarlas con reintentos; como mínimo, gestionar el fallo de envío sin presentar la operación persistida como fallida y cerrar SMTP de forma segura.
+
+Líneas 81–86 — Horario y duración | Gravedad: media. Se valida la hora de inicio, pero no que la cita termine dentro del horario permitido. También se duplica la duración de cardiología en lugar de usar DURACIONES. Cambio propuesto: calcular siempre fin = inicio + timedelta(minutes=DURACIONES[esp]) y validar el intervalo completo contra el horario de apertura y cierre. Definir explícitamente si el límite de las 19:30 es hora de inicio o cierre.
+
+Líneas 71–74 — Validación de entrada | Gravedad: media. Solo se captura ValueError; si inicio es None o no es una cadena, fromisoformat() puede lanzar TypeError y acabar en un 500. Cambio propuesto: validar que el valor sea una cadena no vacía antes de parsearlo, capturar los errores de conversión esperados y devolver 422. Añadir pruebas para campo ausente, null y tipo incorrecto.
+
+Líneas 175–191 — Privacidad y acceso al historial | Gravedad: alta si el método es accesible sin autorización; no evaluable sin las rutas de la API. El método devuelve datos de citas buscando únicamente por teléfono. Si una ruta expone esta consulta sin autenticar y autorizar al solicitante, permite revelar datos personales mediante consultas con números ajenos. Cambio propuesto: verificar que la ruta exija autenticación y compruebe que el usuario puede consultar ese teléfono; no confiar en el teléfono como credencial por sí solo.
+
+Líneas 186–191 — Consultas N+1 | Gravedad: baja. Se ejecuta una consulta adicional a profesionales por cada cita del historial. Cambio propuesto: resolver el nombre mediante un JOIN en la consulta inicial y añadir una prueba con varias citas para confirmar el resultado.
+
+Líneas 26–34 y métodos de la clase — Responsabilidad única (SOLID) y pruebas | Gravedad: baja. ServicioCitas inicializa el esquema, valida entradas, reserva, cancela, consulta historial y envía notificaciones. Esta combinación dificulta probar la lógica sin base de datos o SMTP reales y hace más arriesgados los cambios. Cambio propuesto: separar, por ejemplo, validación/reglas de agenda, persistencia y notificaciones; inyectar engine y transporte de notificaciones. Añadir pruebas unitarias de reglas y pruebas de integración para persistencia, conflictos y fallos SMTP.
+
+Evaluación: los riesgos principales son el solapamiento de intervalos, la asignación concurrente y la incoherencia entre la persistencia y el envío de notificaciones. No se incluyeron archivos de pruebas, por lo que no puedo verificar la cobertura existente. La consulta SQL usa parámetros enlazados, lo que evita concatenar directamente esos valores en las consultas.
