@@ -118,5 +118,39 @@ PASO F.3
 | **Responsabilidad única (SOLID):** `ServicioCitas` concentra demasiadas responsabilidades. | **Correcto** | La clase inicializa tablas, valida datos, gestiona reservas y cancelaciones, consulta historiales y envía notificaciones. Son responsabilidades diferentes que podrían separarse. |
 
 ## Sesión 3 (Partes G y H)  
+1. Datos
+Para realizar el cálculo utilizamos los resultados obtenidos en el paso G.8:
+- Tiempo medio de caracterización: \(t_c = 101,7\) ms.
+- Tiempo medio unitario: \(t_u = 2,0\) ms.
+- Número total de pruebas: \(N = 400\).
+- Fracción de pruebas unitarias: \(f = 0,9\) (90 %).
+
+2. Cálculo con todas las pruebas de caracterización
+Aplicamos la fórmula \(T_{\text{todas}} = N \times t_c\).
+Sustituyendo los valores: \(400 \times 101,7 = 40.680\) ms.
+Convertimos el resultado a segundos: \(40.680 / 1.000\).
+Resultado: 40,68 segundos.
+
+3. Cálculo con una pirámide de pruebas del 90 %
+Aplicamos la fórmula: \(T_{\text{pirámide}} = f \times N \times t_u + (1-f) \times N \times t_c\).
+Sustituimos: \(0,9 \times 400 \times 2,0 + 0,1 \times 400 \times 101,7\).
+Pruebas unitarias: 720 ms. Pruebas de caracterización: 4.068 ms.
+Resultado: 4.788 ms = 4,788 segundos.
+
+4. Cociente y comparación
+Calculamos el cociente entre ambos tiempos: \(40,68 / 4,788 = 8,50\).
+Por tanto, una suite con un 90 % de pruebas unitarias sería aproximadamente 8,5 veces más rápida.
+La reducción estimada del tiempo de ejecución sería del 88,2 %.
+Esto demuestra la ventaja de distribuir las pruebas siguiendo una pirámide de pruebas.
+
+5. Comprobación de sentido
+Si \(f = 0\), todas las pruebas son de caracterización y ambas fórmulas dan 40,68 segundos.
+Si \(f = 1\), todas son unitarias y el tiempo sería \(400 \times 2 = 800\) ms (0,8 segundos).
+El cociente obtenido, 8,50, está entre 1 y \(t_c/t_u = 101,7/2 = 50,85\).
+Por tanto, el resultado cumple las comprobaciones esperadas.
+
+6. Interpretación y decisión
+La suite unitaria presenta un coste reducido: sus 11 pruebas se ejecutan en aproximadamente medio segundo según pytest, por lo que permite ampliar la cobertura con poco coste. Para confirmar el cumplimiento formal del requisito de capacidad para ser probado, hay que contrastar el resultado con el umbral establecido en la Parte D.
+La prueba de cancelación con 24 horas de antelación es ahora determinista
 
 ## Sesión 4 (Partes I y J)
