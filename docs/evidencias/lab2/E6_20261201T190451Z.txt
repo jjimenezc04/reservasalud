@@ -1,0 +1,37 @@
+== EVIDENCIA E6 · alumno=E029 · repo=jjimenezc04/reservasalud · rama=fix/inyeccion-historial · commit=23b244e · hora=2026-12-01T19:04:51Z
+== QUÉ DEMUESTRA: Suite de caracterización completa en verde
+== ORDEN: pytest -m caracterizacion -v
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/joji/reservasalud/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/joji/reservasalud
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, platformdirs-4.14.9, cov-7.1.0
+collecting ... collected 20 items
+
+tests/caracterizacion/test_cancelar_historial.py::test_especialidades_devuelve_tres_especialidades PASSED [  5%]
+tests/caracterizacion/test_ejemplo_reservar.py::test_reservar_dermatologia_asigna_primer_profesional_y_envia_sms PASSED [ 10%]
+tests/caracterizacion/test_horario.py::test_horario_de_citas[07:45-antes-apertura] PASSED [ 15%]
+tests/caracterizacion/test_horario.py::test_horario_de_citas[08:00-apertura] PASSED [ 20%]
+tests/caracterizacion/test_horario.py::test_horario_de_citas[08:15-despues-apertura] PASSED [ 25%]
+tests/caracterizacion/test_horario.py::test_horario_de_citas[09:00-horario-valido] PASSED [ 30%]
+tests/caracterizacion/test_horario.py::test_horario_de_citas[09:10-minuto-no-valido] PASSED [ 35%]
+tests/caracterizacion/test_horario.py::test_horario_de_citas[19:15-antes-cierre] PASSED [ 40%]
+tests/caracterizacion/test_horario.py::test_horario_de_citas[19:30-ultimo-inicio] PASSED [ 45%]
+tests/caracterizacion/test_horario.py::test_horario_de_citas[19:45-despues-ultimo-inicio] PASSED [ 50%]
+tests/caracterizacion/test_horario.py::test_no_se_permiten_citas_en_fin_de_semana PASSED [ 55%]
+tests/caracterizacion/test_horario.py::test_cardiologia_a_las_1930 PASSED [ 60%]
+tests/caracterizacion/test_reservar.py::test_cardiologia_dura_45_minutos PASSED [ 65%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[cambios0-Especialidad desconocida] PASSED [ 70%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[cambios1-Faltan datos del paciente] PASSED [ 75%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[cambios2-Tel\xe9fono no v\xe1lido] PASSED [ 80%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[cambios3-Fecha no v\xe1lida] PASSED [ 85%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[cambios4-No se puede reservar en el pasado] PASSED [ 90%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[cambios5-La consulta no abre en fin de semana] PASSED [ 95%]
+tests/caracterizacion/test_seguridad.py::test_historial_no_es_vulnerable_a_inyeccion_sql PASSED [100%]
+
+============================== 20 passed in 2.51s ==============================
+
+== CÓDIGO DE SALIDA: 0
