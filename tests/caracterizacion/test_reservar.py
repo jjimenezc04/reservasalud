@@ -1,20 +1,18 @@
-from tests.caracterizacion.conftest import dia_laborable, solicitud 
-  
-  
-def test_cardiologia_dura_45_minutos(cliente): 
-    inicio = dia_laborable(hora=9) 
-  
-    r = cliente.post( 
-        "/citas", json=solicitud(especialidad="cardiologia", inicio=inicio.isoformat()) 
-    ) 
-  
-    assert r.status_code == 201 
-    assert r.json()["fin"] == inicio.replace(minute=45).isoformat() 
-    assert r.json()["profesional"] == "Dra. Lucía Ferrer"
-
 import pytest
 
-from tests.caracterizacion.conftest import solicitud
+from tests.caracterizacion.conftest import dia_laborable, solicitud
+
+
+def test_cardiologia_dura_45_minutos(cliente):
+    inicio = dia_laborable(hora=9)
+
+    r = cliente.post(
+        "/citas", json=solicitud(especialidad="cardiologia", inicio=inicio.isoformat())
+    )
+
+    assert r.status_code == 201
+    assert r.json()["fin"] == inicio.replace(minute=45).isoformat()
+    assert r.json()["profesional"] == "Dra. Lucía Ferrer"
 
 
 @pytest.mark.parametrize(
@@ -41,14 +39,12 @@ from tests.caracterizacion.conftest import solicitud
             "No se puede reservar en el pasado",
         ),
         (
-            {"inicio": "2026-12-05T09:00:00"},
+            {"inicio": "2026-12-12T09:00:00"},
             "La consulta no abre en fin de semana",
         ),
     ],
 )
-def test_datos_no_validos_devuelven_422_sin_sms(
-    cliente, buzon_sms, cambios, detalle
-):
+def test_datos_no_validos_devuelven_422_sin_sms(cliente, buzon_sms, cambios, detalle):
     r = cliente.post("/citas", json=solicitud(**cambios))
 
     assert r.status_code == 422
