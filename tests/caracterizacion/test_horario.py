@@ -1,5 +1,6 @@
-import pytest
 from datetime import timedelta
+
+import pytest
 
 from tests.caracterizacion.conftest import dia_laborable, solicitud
 
@@ -58,9 +59,7 @@ def test_no_se_permiten_citas_en_fin_de_semana(cliente):
     )
 
     assert r.status_code == 422
-    assert r.json() == {
-        "detail": "La consulta no abre en fin de semana"
-    }
+    assert r.json() == {"detail": "La consulta no abre en fin de semana"}
 
 
 def test_cardiologia_a_las_1930(cliente):
@@ -83,7 +82,10 @@ def test_cardiologia_a_las_1930(cliente):
     assert r.status_code in (201, 409)
 
     if r.status_code == 201:
-        assert r.json()["fin"] == inicio.replace(
-            hour=20,
-            minute=15,
-        ).isoformat()
+        assert (
+            r.json()["fin"]
+            == inicio.replace(
+                hour=20,
+                minute=15,
+            ).isoformat()
+        )
