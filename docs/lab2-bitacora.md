@@ -154,3 +154,7 @@ La suite unitaria presenta un coste reducido: sus 11 pruebas se ejecutan en apro
 La prueba de cancelación con 24 horas de antelación es ahora determinista
 
 ## Sesión 4 (Partes I y J)
+lint-imports despues de añadir los imports prohibidos:
+Capas: api > adaptadores > aplicacion > dominio KEPT
+El dominio no conoce frameworks ni infraestructura BROKEN
+Los casos de uso solo hablan con puertos, no con tecnología BROKEN
