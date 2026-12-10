@@ -1,0 +1,15 @@
+== EVIDENCIA E13a · alumno=E029 · repo=jjimenezc04/reservasalud · rama=ci/gates-g0-g2 · commit=ac27275 · hora=2026-12-10T16:45:09Z
+== QUÉ DEMUESTRA: G1 en rojo: Trivy bloquea la CVE de python-multipart
+== ORDEN: bash -c gh run view 48596122148 --log-failed | grep -E 'CVE-|Total:'; gh pr checks
+
+G1 · SCA (Trivy)	Buscar vulnerabilidades altas y críticas en las dependencias	2026-12-10T16:42:52.5550262Z Total: 4 (HIGH: 4, CRITICAL: 0)
+G1 · SCA (Trivy)	Buscar vulnerabilidades altas y críticas en las dependencias	2026-12-10T16:42:52.5552282Z │ python-multipart │ CVE-2024-53981 │ HIGH     │ fixed  │ 0.0.17            │ 0.0.18        │ python-multipart: python-multipart has a DoS via deformation │
+G1 · SCA (Trivy)	Buscar vulnerabilidades altas y críticas en las dependencias	2026-12-10T16:42:52.5554113Z │                  │ CVE-2026-24486 │          │        │                   │ 0.0.22        │ python-multipart: Python-Multipart: Arbitrary file write via │
+G1 · SCA (Trivy)	Buscar vulnerabilidades altas y críticas en las dependencias	2026-12-10T16:42:52.5555704Z │                  │ CVE-2026-42561 │          │        │                   │ 0.0.27        │ python-multipart: python-multipart: Denial of Service via    │
+G1 · SCA (Trivy)	Buscar vulnerabilidades altas y críticas en las dependencias	2026-12-10T16:42:52.5557373Z │                  │ CVE-2026-53539 │          │        │                   │ 0.0.30        │ python-multipart: Python-Multipart: Denial of Service via    │
+G1 · Build, estilo, arquitectura y pruebas	fail	33s	https://github.com/jjimenezc04/reservasalud/actions/runs/48596122148/job/149329126447	
+G1 · SCA (Trivy)	fail	16s	https://github.com/jjimenezc04/reservasalud/actions/runs/48596122148/job/149329127176	
+G2 · SonarQube Cloud (Sonar way)	skipping	0	https://github.com/jjimenezc04/reservasalud/actions/runs/48596122148/job/149329593651	
+G1 · SAST (Semgrep)	pass	28s	https://github.com/jjimenezc04/reservasalud/actions/runs/48596122148/job/149329127159	
+
+== CÓDIGO DE SALIDA: 1
