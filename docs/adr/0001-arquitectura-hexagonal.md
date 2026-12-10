@@ -1,6 +1,6 @@
 # ADR-NNNN: Refactorizar citas.api
 
-- **Estado:** propuesta 
+- **Estado:** propuesta
 - **Fecha:** 2026-12-01
 - **Decisores:** Autor
 

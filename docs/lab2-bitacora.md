@@ -12,7 +12,7 @@ joji@DESKTOP-S4CUC6B:~ ()$ gh --version | head -1
 gh version 2.45.0 (2025-07-18 Ubuntu 2.45.0-1ubuntu0.3)
 joji@DESKTOP-S4CUC6B:~ ()$ gh auth status
 github.com
-  ✓ Logged in to github.com account jjimenezc04 
+  ✓ Logged in to github.com account jjimenezc04
 
 Leed la sección 4.5. ¿Qué diferencia hay, en la nota, entre copiar una función de una IA y declararlo bien, y dejar que un agente haga vuestros commits? ¿Por qué creéis que la política distingue así los dos casos?
 
@@ -48,15 +48,15 @@ Technical Debt Ratio    0.7%
 Security issues y Security Hotspots     7 y 0
 Duplications        0.0%
 
-1 Pregunta. ¿Cuántos caminos independientes tiene cancelar y cuántas pruebas necesita como mínimo para cubrirlos? 
+1 Pregunta. ¿Cuántos caminos independientes tiene cancelar y cuántas pruebas necesita como mínimo para cubrirlos?
 Hay 5 caminos asi que hacen falta 5 pruebas
 
-2 Datos. El código de cancelar en servicio_citas.py. Unidad: número de decisiones (predicados) y número de caminos. 
+2 Datos. El código de cancelar en servicio_citas.py. Unidad: número de decisiones (predicados) y número de caminos.
 4
 
 4 Sustitución. Contad los if de cancelar y escribid P. V(G) = P + 1 = 5
 
-5 Comprobación de sentido. Una función sin ninguna decisión tiene V(G) = 1: un único camino. Vuestro resultado debe coincidir con el que Ruff informa para cancelar. 
+5 Comprobación de sentido. Una función sin ninguna decisión tiene V(G) = 1: un único camino. Vuestro resultado debe coincidir con el que Ruff informa para cancelar.
 Ruff dice que hay 5, coincidiendo con lo calculado
 
 6 Interpretación y decisión. Por tanto, cancelar necesita al menos V(G) pruebas para recorrer sus caminos. ¿Cuántas de ellas podéis escribir hoy sin controlar el reloj? (Pista: mirad qué compara con datetime.now().)
@@ -64,13 +64,13 @@ Hacen falta 5 pruebas, se pueden escribir las que no dependan de controlar el re
 
 Archivo	Cambios (commits)	Suma de V(G) de sus funciones	Cambios × V(G)
 src/citas_api/servicio_citas.py	    10	22	220
-src/citas_api/main.py	3	
+src/citas_api/main.py	3
 
 ¿Qué severidad le habéis asignado y por qué? Según el plan de ReservaSalud (Tema 3, §3.8.4, pág. 155:crítica 48 h · alta 7 días), ¿de cuánto tiempo disponéis para corregirla? ¿La detectó SonarQube en C.1, y cómo la clasificó?
-Severidad media, y sonarQube la detectó y la clasifico como grave. 
+Severidad media, y sonarQube la detectó y la clasifico como grave.
 
 ## Sesión 2 (Partes D a F)
-Paso F.1 
+Paso F.1
 issue (blocking): `reservar()` concentra demasiadas responsabilidades.
 
 El método valida los datos del paciente, comprueba las reglas de
@@ -117,7 +117,7 @@ PASO F.3
 | **Consultas N+1:** se consulta el nombre del profesional individualmente para cada cita. | **Correcto** | Dentro del bucle que recorre las citas se ejecuta otra consulta SQL para obtener el nombre del profesional. Esto genera consultas adicionales por cada registro. |
 | **Responsabilidad única (SOLID):** `ServicioCitas` concentra demasiadas responsabilidades. | **Correcto** | La clase inicializa tablas, valida datos, gestiona reservas y cancelaciones, consulta historiales y envía notificaciones. Son responsabilidades diferentes que podrían separarse. |
 
-## Sesión 3 (Partes G y H)  
+## Sesión 3 (Partes G y H)
 1. Datos
 Para realizar el cálculo utilizamos los resultados obtenidos en el paso G.8:
 - Tiempo medio de caracterización: \(t_c = 101,7\) ms.
@@ -153,8 +153,9 @@ Por tanto, el resultado cumple las comprobaciones esperadas.
 La suite unitaria presenta un coste reducido: sus 11 pruebas se ejecutan en aproximadamente medio segundo según pytest, por lo que permite ampliar la cobertura con poco coste. Para confirmar el cumplimiento formal del requisito de capacidad para ser probado, hay que contrastar el resultado con el umbral establecido en la Parte D.
 La prueba de cancelación con 24 horas de antelación es ahora determinista
 
-## Sesión 4 (Partes I y J)
 lint-imports despues de añadir los imports prohibidos:
 Capas: api > adaptadores > aplicacion > dominio KEPT
 El dominio no conoce frameworks ni infraestructura BROKEN
 Los casos de uso solo hablan con puertos, no con tecnología BROKEN
+
+## Sesión 4 (Partes I y J)
