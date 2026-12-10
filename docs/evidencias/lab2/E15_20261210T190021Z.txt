@@ -1,0 +1,7 @@
+== EVIDENCIA E15 · alumno=E029 · repo=jjimenezc04/reservasalud · rama=main · commit=882bb47 · hora=2026-12-10T19:00:21Z
+== QUÉ DEMUESTRA: Release v1.0.0 con notas y paquete de evidencias
+== ORDEN: gh release view v1.0.0 -
+
+accepts at most 1 arg(s), received 2
+
+== CÓDIGO DE SALIDA: 1

@@ -26,3 +26,5 @@
 | E14b | G3: la fusión sin aprobación se rechaza | [E14b_20261210T172411Z.txt](E14b_20261210T172411Z.txt) | `3ee0229` |  |
 | E14c | G3: estado del PR sin aprobación | [E14c_20261210T172420Z.txt](E14c_20261210T172420Z.txt) | `3ee0229` |  |
 >>>>>>> Stashed changes
+| E15 | Release v1.0.0 con notas y paquete de evidencias | [E15_20261210T190021Z.txt](E15_20261210T190021Z.txt) | `882bb47` |  |
+| E15 | Release v1.0.0 con notas y paquete de evidencias | [E15_20261210T190026Z.txt](E15_20261210T190026Z.txt) | `882bb47` |  |
