@@ -10,3 +10,6 @@
 | E4 | Línea base de SonarQube Cloud en main | [E4_20261130T193404Z.txt](E4_20261130T193404Z.txt) | `e41cd6c` |  |
 | E5 | Hotspots y bus factor del historial; V(G) con Ruff | [E5_20261130T194431Z.txt](E5_20261130T194431Z.txt) | `e41cd6c` |  |
 | E5 | Hotspots y bus factor del historial; V(G) con Ruff | [E5_20261130T194555Z.txt](E5_20261130T194555Z.txt) | `e41cd6c` |  |
+| E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261209T184337Z.txt](E9_20261209T184337Z.txt) | `920fa17` |  |
+| E10a | Medición: cinco ejecuciones de cada suite | [E10a_20261209T193358Z.txt](E10a_20261209T193358Z.txt) | `920fa17` |  |
+| E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261209T193441Z.txt](E10b_20261209T193441Z.txt) | `920fa17` |  |
