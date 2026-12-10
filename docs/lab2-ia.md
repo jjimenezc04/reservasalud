@@ -15,9 +15,9 @@ Los siete campos son obligatorios; si fue solo como tutor o para la ortografía,
 - **Herramienta:**
 Copilot
 - **Prompt (literal, copiado tal cual):**
-Actúa como revisor senior de código Python. Revisa este archivo como si fuera un Pull Request. 
-Para cada problema indica: línea, principio o regla que incumple, gravedad (alta, media, baja) 
-y una propuesta concreta de cambio. Incluye diseño (SOLID), seguridad, pruebas y estilo. 
+Actúa como revisor senior de código Python. Revisa este archivo como si fuera un Pull Request.
+Para cada problema indica: línea, principio o regla que incumple, gravedad (alta, media, baja)
+y una propuesta concreta de cambio. Incluye diseño (SOLID), seguridad, pruebas y estilo.
 - **Código recibido (el fragmento, o la ruta del archivo donde está):**
 - **Dónde lo usé (parte, archivo o pregunta):**
 Paso F.2

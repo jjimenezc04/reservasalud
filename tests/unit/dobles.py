@@ -19,9 +19,7 @@ PROFESIONALES = [
 
 class RepositorioEnMemoria:
     def __init__(self, profesionales: list[Profesional] | None = None):
-        self._profesionales = (
-            PROFESIONALES if profesionales is None else profesionales
-        )
+        self._profesionales = PROFESIONALES if profesionales is None else profesionales
         self._citas: dict[int, Cita] = {}
 
     def profesionales_de(self, especialidad: str) -> list[Profesional]:

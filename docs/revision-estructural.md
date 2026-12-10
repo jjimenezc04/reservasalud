@@ -1,4 +1,4 @@
-Paso F.1 
+Paso F.1
 issue (blocking): `reservar()` concentra demasiadas responsabilidades.
 
 El método valida los datos del paciente, comprueba las reglas de
