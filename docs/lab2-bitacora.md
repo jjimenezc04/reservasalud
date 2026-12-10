@@ -159,3 +159,11 @@ El dominio no conoce frameworks ni infraestructura BROKEN
 Los casos de uso solo hablan con puertos, no con tecnología BROKEN
 
 ## Sesión 4 (Partes I y J)
+¿Qué ventaja tiene Trivy en el pipeline frente a Dependabot, y qué ventaja tiene Dependabot frente a
+Trivy? (Pensad en **cuándo** avisa cada uno: ¿qué pasa si mañana se publica una CVE nueva de una
+dependencia que hoy está limpia?)
+Trivy analiza las dependencias en cada ejecución del pipeline y bloquea el PR si detecta vulnerabilidades según las reglas configuradas.
+Dependabot monitoriza continuamente las dependencias y avisa cuando se publica una nueva vulnerabilidad, aunque no haya cambios en el código.
+Si mañana aparece una CVE nueva, Dependabot puede alertarnos automáticamente sin esperar a otro PR.
+Trivy la detectará cuando vuelva a ejecutarse el análisis, por ejemplo, en el siguiente pipeline.
+Por tanto, Trivy verifica y bloquea en CI; Dependabot vigila y avisa proactivamente.

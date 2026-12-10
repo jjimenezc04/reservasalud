@@ -1,0 +1,8 @@
+== EVIDENCIA E14b · alumno=E029 · repo=jjimenezc04/reservasalud · rama=ci/gates-g0-g2 · commit=3ee0229 · hora=2026-12-10T17:24:11Z
+== QUÉ DEMUESTRA: G3: la fusión sin aprobación se rechaza
+== ORDEN: gh pr merge --squash
+
+! Pull request #15 (ci: gates G0, G1 y G2 del plan de ACS) has diverged from local branch
+! Pull request #15 was already merged
+
+== CÓDIGO DE SALIDA: 0
