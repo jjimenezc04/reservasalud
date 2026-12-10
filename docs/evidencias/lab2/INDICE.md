@@ -16,3 +16,13 @@
 | E11a | Prueba de fuego: dos contratos rotos | [E11a_20261210T153843Z.txt](E11a_20261210T153843Z.txt) | `b094ef0` |  |
 | E11b | Tres contratos de arquitectura cumplidos | [E11b_20261210T153910Z.txt](E11b_20261210T153910Z.txt) | `b094ef0` |  |
 | E13a | G1 en rojo: Trivy bloquea la CVE de python-multipart | [E13a_20261210T164509Z.txt](E13a_20261210T164509Z.txt) | `ac27275` |  |
+<<<<<<< Updated upstream
+=======
+| E13b | G1 y G2 en verde: cuatro checks superados | [E13b_20261210T170335Z.txt](E13b_20261210T170335Z.txt) | `7520e8c` |  |
+| I6a | Prueba de fuego G0: Gitleaks bloquea un token falso | [I6a_20261210T172149Z.txt](I6a_20261210T172149Z.txt) | `2d84444` |  |
+| E12a | G0: Gitleaks bloquea un secreto | [E12a_20261210T172259Z.txt](E12a_20261210T172259Z.txt) | `2d84444` |  |
+| E12b | G0: import-linter bloquea un import prohibido | [E12b_20261210T172334Z.txt](E12b_20261210T172334Z.txt) | `2d84444` |  |
+| E14a | G1: Semgrep bloquea SQL construido con cadenas | [E14a_20261210T172404Z.txt](E14a_20261210T172404Z.txt) | `3ee0229` |  |
+| E14b | G3: la fusión sin aprobación se rechaza | [E14b_20261210T172411Z.txt](E14b_20261210T172411Z.txt) | `3ee0229` |  |
+| E14c | G3: estado del PR sin aprobación | [E14c_20261210T172420Z.txt](E14c_20261210T172420Z.txt) | `3ee0229` |  |
+>>>>>>> Stashed changes

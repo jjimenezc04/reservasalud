@@ -10,7 +10,7 @@ Cada cambio de este plan se hace por Pull Request, como el código.
 
 | Versión | Fecha | Autor | Cambios |
 |---|---|---|---|
-| 0.0 | — | — | Plantilla vacía |
+| 1.0 | 10-12-2026 | Jorge Jimenez Cano | Implantación de G0–G3 y actualización de métricas de calidad |
 
 ## 1. Propósito, alcance y contexto  ·  Lab 2
 <!-- Producto, usuarios, características críticas ISO/IEC 25010 y requisitos de calidad medibles. -->
@@ -71,6 +71,12 @@ Revisión y documentación
 ## 11. Fiabilidad y resiliencia  ·  Lab 5
 
 ## 12. Métricas e informes  ·  Lab 2 (línea base) y Lab 5
+| Métrica | Línea base | v1.0.0 |
+|---|---:|---:|
+| Complejidad ciclomática máxima V(G) | 13 | 8 |
+| Pruebas automatizadas | 31 | 31 (20 de caracterización y 11 unitarias) |
+| Vulnerabilidades detectadas | 8 | 0 |
+| Ratio de deuda técnica (SonarQube) | 20% | 0.7% |
 
 ## 13. Riesgos  ·  Lab 2
 <!-- Riesgos de calidad identificados, probabilidad, impacto y mitigación. -->

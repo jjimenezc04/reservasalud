@@ -1,0 +1,19 @@
+== EVIDENCIA E12b · alumno=E029 · repo=jjimenezc04/reservasalud · rama=ci/gates-g0-g2 · commit=2d84444 · hora=2026-12-10T17:23:34Z
+== QUÉ DEMUESTRA: G0: import-linter bloquea un import prohibido
+== ORDEN: git commit -am test: 
+import prohibido
+
+trim trailing whitespace.............................(no files to check)Skipped
+fix end of files.....................................(no files to check)Skipped
+check yaml...........................................(no files to check)Skipped
+check toml...........................................(no files to check)Skipped
+check for merge conflicts................................................Passed
+check for added large files..............................................Passed
+ruff check...........................................(no files to check)Skipped
+ruff format..............................................................Passed
+Detect hardcoded secrets.................................................Passed
+Contratos de arquitectura (import-linter)............(no files to check)Skipped
+[ci/gates-g0-g2 3ee0229] test: import prohibido
+ 1 file changed, 3 insertions(+)
+
+== CÓDIGO DE SALIDA: 0

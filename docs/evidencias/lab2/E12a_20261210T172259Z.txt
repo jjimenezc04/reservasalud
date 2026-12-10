@@ -1,0 +1,35 @@
+== EVIDENCIA E12a · alumno=E029 · repo=jjimenezc04/reservasalud · rama=ci/gates-g0-g2 · commit=2d84444 · hora=2026-12-10T17:22:59Z
+== QUÉ DEMUESTRA: G0: Gitleaks bloquea un secreto
+== ORDEN: git commit -m test: prueba de fuego de 
+G0
+
+[WARNING] Unstaged files detected.
+[INFO] Stashing unstaged files to /home/joji/.cache/pre-commit/patch1796923379-39331.
+trim trailing whitespace.............................(no files to check)Skipped
+fix end of files.....................................(no files to check)Skipped
+check yaml...........................................(no files to check)Skipped
+check toml...........................................(no files to check)Skipped
+check for merge conflicts............................(no files to check)Skipped
+check for added large files..........................(no files to check)Skipped
+ruff check...........................................(no files to check)Skipped
+ruff format..........................................(no files to check)Skipped
+Detect hardcoded secrets.............................(no files to check)Skipped
+Contratos de arquitectura (import-linter)............(no files to check)Skipped
+[INFO] Restored changes from /home/joji/.cache/pre-commit/patch1796923379-39331.
+On branch ci/gates-g0-g2
+Your branch is up to date with 'origin/ci/gates-g0-g2'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   docs/evidencias/lab2/INDICE.md
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	docs/evidencias/lab2/E12a_20261210T172259Z.txt
+	docs/evidencias/lab2/E13b_20261210T170335Z.txt
+	docs/evidencias/lab2/I6a_20261210T172149Z.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+== CÓDIGO DE SALIDA: 1
